@@ -5,7 +5,6 @@ A terminal-based financial tracking agent with CRUD operations and analysis.
 """
 
 import asyncio
-import sys
 from pathlib import Path
 from rich.console import Console
 from rich.panel import Panel
@@ -19,8 +18,8 @@ from claude_agent_sdk import (
     ToolUseBlock,
     ResultMessage,
 )
-from database.db_manager import DatabaseManager, set_db_manager
-from database.crud_operations import ensure_daniel_user_exists, get_user_by_id
+from database.db_manager import DatabaseManager, set_db_manager, set_current_user_id
+from database.crud_operations import get_user_by_id
 from tools.transaction_tools import (
     add_transaction_tool,
     list_transactions_tool,
@@ -32,13 +31,10 @@ from tools.analysis_tools import (
     get_spending_analysis_tool,
 )
 
-# Add backend modules to path for configuration access
-backend_path = Path(__file__).parent / "custom_7_micro_sdlc_agent" / "backend"
-sys.path.append(str(backend_path))
-
-from modules.config import AssistantConfig
-
 console = Console()
+
+# Financial assistant display name
+ASSISTANT_NAME = "Assistente Financeiro"
 
 
 def load_system_prompt() -> str:
@@ -61,11 +57,18 @@ async def run_financial_repl():
     db_manager.initialize_schema()
     set_db_manager(db_manager)  # Set global instance for tools
 
-    # Initialize user context for Daniel Delattre
-    daniel_user_id = ensure_daniel_user_exists(db_manager.connection)
-    daniel_user = get_user_by_id(db_manager.connection, daniel_user_id)
+    # Initialize user context for Daniel Delattre (user 1)
+    current_user_id = 1
+    current_user = get_user_by_id(db_manager.connection, current_user_id)
 
-    console.print(f"[green]👤 Usuário ativo: {daniel_user['name']} (ID: {daniel_user['id']})[/green]")
+    if not current_user:
+        console.print(f"[red]❌ Erro: Usuário com ID {current_user_id} não encontrado[/red]")
+        return
+
+    # Set the global current user ID for all tools to use
+    set_current_user_id(current_user_id)
+
+    console.print(f"[green]👤 Usuário ativo: {current_user['name']} (ID: {current_user['id']})[/green]")
 
     # Create MCP server with custom tools
     financial_mcp_server = create_sdk_mcp_server(
@@ -88,17 +91,17 @@ async def run_financial_repl():
 
 ## Contexto do Usuário
 
-Você está atualmente trabalhando para: **{daniel_user['name']}** (ID: {daniel_user['id']})
+Você está atualmente trabalhando para: **{current_user['name']}** (ID: {current_user['id']})
 
 Todas as operações financeiras (transações, análises, relatórios) devem ser realizadas para este usuário específico. O sistema automaticamente filtra os dados para garantir que você só tenha acesso às informações financeiras deste usuário.
 
-Data de criação da conta: {daniel_user['created_at']}
+Data de criação da conta: {current_user['created_at']}
 """
 
     # Display startup banner
     console.print(
         Panel.fit(
-            f"💰 {AssistantConfig.get_display_name('pt')}",
+            f"💰 {ASSISTANT_NAME}",
             border_style="green",
             subtitle="Digite 'sair' para encerrar",
         )
@@ -179,7 +182,7 @@ Data de criação da conta: {daniel_user['created_at']}
                                 console.print(
                                     Panel(
                                         content.text,
-                                        title=AssistantConfig.get_display_name("pt"),
+                                        title=ASSISTANT_NAME,
                                         border_style="cyan",
                                     )
                                 )

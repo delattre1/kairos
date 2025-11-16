@@ -45,7 +45,7 @@ async def add_transaction_tool(args: dict[str, Any]) -> dict[str, Any]:
             'frequency': args.get('frequency', 'one-time')
         }
 
-        # Add transaction for the current user (Daniel Delattre by default)
+        # Add transaction for the current user
         transaction_id = add_transaction(conn, transaction_data)
 
         # Format success message
@@ -105,7 +105,7 @@ async def list_transactions_tool(args: dict[str, Any]) -> dict[str, Any]:
         if args.get('limit'):
             filters['limit'] = args['limit']
 
-        # Get transactions for the current user (Daniel Delattre by default)
+        # Get transactions for the current user
         transactions = get_transactions(conn, filters)
 
         if not transactions:
@@ -173,7 +173,7 @@ async def update_transaction_tool(args: dict[str, Any]) -> dict[str, Any]:
         # Prepare updates
         updates = {field: value}
 
-        # Update transaction for the current user (Daniel Delattre by default)
+        # Update transaction for the current user
         success = update_transaction(conn, transaction_id, updates)
 
         if success:
@@ -217,7 +217,7 @@ async def delete_transaction_tool(args: dict[str, Any]) -> dict[str, Any]:
         if not transaction_id:
             raise ValueError("transaction_id is required")
 
-        # Delete transaction for the current user (Daniel Delattre by default)
+        # Delete transaction for the current user
         success = delete_transaction(conn, transaction_id)
 
         if success:

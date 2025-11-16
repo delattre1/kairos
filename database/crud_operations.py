@@ -3,6 +3,7 @@
 import sqlite3
 from typing import Optional
 from datetime import datetime
+from database.db_manager import get_current_user_id
 
 
 # User Management Functions
@@ -146,9 +147,9 @@ def add_transaction(conn: sqlite3.Connection, transaction_data: dict, user_id: i
     if frequency not in ['one-time', 'monthly', 'yearly']:
         raise ValueError(f"Invalid frequency: {frequency}")
 
-    # Use provided user_id or default to Daniel's user_id
+    # Use provided user_id or default to current user
     if user_id is None:
-        user_id = ensure_daniel_user_exists(conn)
+        user_id = get_current_user_id()
 
     # Get or create category
     category_id = None
@@ -179,16 +180,16 @@ def get_transactions(conn: sqlite3.Connection, filters: Optional[dict] = None, u
     Args:
         conn: Database connection
         filters: Optional dictionary of filters (category, type, limit)
-        user_id: User ID to filter transactions (defaults to Daniel's ID)
+        user_id: User ID to filter transactions (defaults to current user's ID)
 
     Returns:
         List of transaction dictionaries
     """
     filters = filters or {}
 
-    # Use provided user_id or default to Daniel's user_id
+    # Use provided user_id or default to current user
     if user_id is None:
-        user_id = ensure_daniel_user_exists(conn)
+        user_id = get_current_user_id()
 
     query = """
         SELECT
@@ -243,7 +244,7 @@ def update_transaction(conn: sqlite3.Connection, transaction_id: int, updates: d
         conn: Database connection
         transaction_id: ID of transaction to update
         updates: Dictionary of fields to update
-        user_id: User ID to verify ownership (defaults to Daniel's ID)
+        user_id: User ID to verify ownership (defaults to current user's ID)
 
     Returns:
         True if update was successful, False otherwise
@@ -254,9 +255,9 @@ def update_transaction(conn: sqlite3.Connection, transaction_id: int, updates: d
     if not updates:
         raise ValueError("No updates provided")
 
-    # Use provided user_id or default to Daniel's user_id
+    # Use provided user_id or default to current user
     if user_id is None:
-        user_id = ensure_daniel_user_exists(conn)
+        user_id = get_current_user_id()
 
     # Build update query dynamically
     allowed_fields = ['type', 'description', 'amount', 'due_day', 'frequency']
@@ -295,14 +296,14 @@ def delete_transaction(conn: sqlite3.Connection, transaction_id: int, user_id: i
     Args:
         conn: Database connection
         transaction_id: ID of transaction to delete
-        user_id: User ID to verify ownership (defaults to Daniel's ID)
+        user_id: User ID to verify ownership (defaults to current user's ID)
 
     Returns:
         True if deletion was successful, False otherwise
     """
-    # Use provided user_id or default to Daniel's user_id
+    # Use provided user_id or default to current user
     if user_id is None:
-        user_id = ensure_daniel_user_exists(conn)
+        user_id = get_current_user_id()
 
     cursor = conn.cursor()
     cursor.execute("DELETE FROM transactions WHERE id = ? AND user_id = ?", (transaction_id, user_id))
@@ -316,14 +317,14 @@ def get_financial_summary(conn: sqlite3.Connection, user_id: int = None) -> dict
 
     Args:
         conn: Database connection
-        user_id: User ID to filter summaries (defaults to Daniel's ID)
+        user_id: User ID to filter summaries (defaults to current user's ID)
 
     Returns:
         Dictionary with total_income, total_expenses, and balance
     """
-    # Use provided user_id or default to Daniel's user_id
+    # Use provided user_id or default to current user
     if user_id is None:
-        user_id = ensure_daniel_user_exists(conn)
+        user_id = get_current_user_id()
 
     cursor = conn.cursor()
 
@@ -375,14 +376,14 @@ def get_spending_by_category(conn: sqlite3.Connection, user_id: int = None) -> l
 
     Args:
         conn: Database connection
-        user_id: User ID to filter spending analysis (defaults to Daniel's ID)
+        user_id: User ID to filter spending analysis (defaults to current user's ID)
 
     Returns:
         List of dictionaries with category_name and total_amount
     """
-    # Use provided user_id or default to Daniel's user_id
+    # Use provided user_id or default to current user
     if user_id is None:
-        user_id = ensure_daniel_user_exists(conn)
+        user_id = get_current_user_id()
 
     cursor = conn.cursor()
 

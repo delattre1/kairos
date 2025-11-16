@@ -86,6 +86,9 @@ class DatabaseManager:
 # Global database manager instance for tools to access
 _db_manager: Optional[DatabaseManager] = None
 
+# Global current user ID for tools to access
+_current_user_id: Optional[int] = None
+
 
 def get_db_connection() -> sqlite3.Connection:
     """Get the global database connection.
@@ -110,3 +113,28 @@ def set_db_manager(manager: DatabaseManager):
     """
     global _db_manager
     _db_manager = manager
+
+
+def get_current_user_id() -> int:
+    """Get the global current user ID.
+
+    Returns:
+        Current user ID
+
+    Raises:
+        RuntimeError: If user ID is not set
+    """
+    global _current_user_id
+    if _current_user_id is None:
+        raise RuntimeError("Current user ID not set. Call set_current_user_id() first.")
+    return _current_user_id
+
+
+def set_current_user_id(user_id: int):
+    """Set the global current user ID.
+
+    Args:
+        user_id: User ID to use for all operations
+    """
+    global _current_user_id
+    _current_user_id = user_id

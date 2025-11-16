@@ -26,7 +26,7 @@ async def get_budget_summary_tool(args: dict[str, Any]) -> dict[str, Any]:
     try:
         conn = get_db_connection()
 
-        # Get financial summary for the current user (Daniel Delattre by default)
+        # Get financial summary for the current user
         summary = get_financial_summary(conn)
 
         # Format output
@@ -77,7 +77,7 @@ async def get_spending_analysis_tool(args: dict[str, Any]) -> dict[str, Any]:
     try:
         conn = get_db_connection()
 
-        # Get spending analysis for the current user (Daniel Delattre by default)
+        # Get spending analysis for the current user
         spending = get_spending_by_category(conn)
 
         if not spending:
