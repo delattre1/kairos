@@ -1,0 +1,10 @@
+[
+  {
+    "session_id": "74be19b8-46f0-452c-86eb-333e6dc62273",
+    "transcript_path": "/Users/delattre/.claude/projects/-Users-delattre-Desktop-labs-kairos-finance/74be19b8-46f0-452c-86eb-333e6dc62273.jsonl",
+    "cwd": "/Users/delattre/Desktop/labs/kairos-finance",
+    "hook_event_name": "Notification",
+    "message": "Claude is waiting for your input",
+    "notification_type": "idle_prompt"
+  }
+]

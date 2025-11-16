@@ -1,0 +1,25 @@
+[project]
+name = "kairos-finance"
+version = "1.0.0"
+description = "Personal financial management assistant with Claude SDK"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "claude-agent-sdk",
+    "rich>=13.0.0",
+    "fastapi>=0.104.0",
+    "uvicorn>=0.24.0",
+]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0"
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["database", "models", "tools"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

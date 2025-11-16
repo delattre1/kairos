@@ -1,0 +1,9 @@
+{
+  "session_id": "bdcaa217-43d2-4a8b-b3e5-541381012537",
+  "prompts": [
+    "/prime ",
+    "Hey what is the command we are using to star the docker container with the database for the project? ",
+    "Didnt we create a docker compose for that?"
+  ],
+  "agent_name": "Cipher"
+}

@@ -1,0 +1,9 @@
+{
+  "session_id": "ce36a18e-d20d-41af-8add-a959ecd3ff7a",
+  "prompts": [
+    "/build '/Users/delattre/Desktop/labs/persona-builder/specs/click-to-select-response-variation.md'",
+    "/build '/Users/delattre/Desktop/labs/persona-builder/specs/update-ui-to-question-answer-format.md'",
+    "/build '/Users/delattre/Desktop/labs/persona-builder/specs/smart-text-replacement-preserve-user-content.md'"
+  ],
+  "agent_name": "Phoenix"
+}

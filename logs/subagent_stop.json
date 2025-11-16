@@ -1,0 +1,102 @@
+[
+  {
+    "session_id": "74be19b8-46f0-452c-86eb-333e6dc62273",
+    "transcript_path": "/Users/delattre/.claude/projects/-Users-delattre-Desktop-labs-kairos-finance/74be19b8-46f0-452c-86eb-333e6dc62273.jsonl",
+    "cwd": "/Users/delattre/Desktop/labs/kairos-finance",
+    "permission_mode": "default",
+    "hook_event_name": "SubagentStop",
+    "stop_hook_active": false,
+    "agent_id": "90adcede",
+    "agent_transcript_path": "/Users/delattre/.claude/projects/-Users-delattre-Desktop-labs-kairos-finance/agent-90adcede.jsonl"
+  },
+  {
+    "session_id": "74be19b8-46f0-452c-86eb-333e6dc62273",
+    "transcript_path": "/Users/delattre/.claude/projects/-Users-delattre-Desktop-labs-kairos-finance/74be19b8-46f0-452c-86eb-333e6dc62273.jsonl",
+    "cwd": "/Users/delattre/Desktop/labs/kairos-finance",
+    "permission_mode": "default",
+    "hook_event_name": "SubagentStop",
+    "stop_hook_active": false,
+    "agent_id": "0a33d26b",
+    "agent_transcript_path": "/Users/delattre/.claude/projects/-Users-delattre-Desktop-labs-kairos-finance/agent-0a33d26b.jsonl"
+  },
+  {
+    "session_id": "a2f3014a-c94c-4b02-829f-844b1ea7f423",
+    "transcript_path": "/Users/delattre/.claude/projects/-Users-delattre-Desktop-labs-kairos-finance/a2f3014a-c94c-4b02-829f-844b1ea7f423.jsonl",
+    "cwd": "/Users/delattre/Desktop/labs/kairos-finance",
+    "permission_mode": "default",
+    "hook_event_name": "SubagentStop",
+    "stop_hook_active": false,
+    "agent_id": "7fcf8436",
+    "agent_transcript_path": "/Users/delattre/.claude/projects/-Users-delattre-Desktop-labs-kairos-finance/agent-7fcf8436.jsonl"
+  },
+  {
+    "session_id": "a2f3014a-c94c-4b02-829f-844b1ea7f423",
+    "transcript_path": "/Users/delattre/.claude/projects/-Users-delattre-Desktop-labs-kairos-finance/a2f3014a-c94c-4b02-829f-844b1ea7f423.jsonl",
+    "cwd": "/Users/delattre/Desktop/labs/kairos-finance",
+    "permission_mode": "default",
+    "hook_event_name": "SubagentStop",
+    "stop_hook_active": false,
+    "agent_id": "eed0f61d",
+    "agent_transcript_path": "/Users/delattre/.claude/projects/-Users-delattre-Desktop-labs-kairos-finance/agent-eed0f61d.jsonl"
+  },
+  {
+    "session_id": "74be19b8-46f0-452c-86eb-333e6dc62273",
+    "transcript_path": "/Users/delattre/.claude/projects/-Users-delattre-Desktop-labs-kairos-finance/74be19b8-46f0-452c-86eb-333e6dc62273.jsonl",
+    "cwd": "/Users/delattre/Desktop/labs/kairos-finance",
+    "permission_mode": "bypassPermissions",
+    "hook_event_name": "SubagentStop",
+    "stop_hook_active": false,
+    "agent_id": "37810f42",
+    "agent_transcript_path": "/Users/delattre/.claude/projects/-Users-delattre-Desktop-labs-kairos-finance/agent-37810f42.jsonl"
+  },
+  {
+    "session_id": "74be19b8-46f0-452c-86eb-333e6dc62273",
+    "transcript_path": "/Users/delattre/.claude/projects/-Users-delattre-Desktop-labs-kairos-finance/74be19b8-46f0-452c-86eb-333e6dc62273.jsonl",
+    "cwd": "/Users/delattre/Desktop/labs/kairos-finance",
+    "permission_mode": "bypassPermissions",
+    "hook_event_name": "SubagentStop",
+    "stop_hook_active": false,
+    "agent_id": "1aee08ee",
+    "agent_transcript_path": "/Users/delattre/.claude/projects/-Users-delattre-Desktop-labs-kairos-finance/agent-1aee08ee.jsonl"
+  },
+  {
+    "session_id": "74be19b8-46f0-452c-86eb-333e6dc62273",
+    "transcript_path": "/Users/delattre/.claude/projects/-Users-delattre-Desktop-labs-kairos-finance/74be19b8-46f0-452c-86eb-333e6dc62273.jsonl",
+    "cwd": "/Users/delattre/Desktop/labs/kairos-finance",
+    "permission_mode": "bypassPermissions",
+    "hook_event_name": "SubagentStop",
+    "stop_hook_active": false,
+    "agent_id": "d06e5d0b",
+    "agent_transcript_path": "/Users/delattre/.claude/projects/-Users-delattre-Desktop-labs-kairos-finance/agent-d06e5d0b.jsonl"
+  },
+  {
+    "session_id": "74be19b8-46f0-452c-86eb-333e6dc62273",
+    "transcript_path": "/Users/delattre/.claude/projects/-Users-delattre-Desktop-labs-kairos-finance/74be19b8-46f0-452c-86eb-333e6dc62273.jsonl",
+    "cwd": "/Users/delattre/Desktop/labs/kairos-finance",
+    "permission_mode": "bypassPermissions",
+    "hook_event_name": "SubagentStop",
+    "stop_hook_active": false,
+    "agent_id": "7a7e875c",
+    "agent_transcript_path": "/Users/delattre/.claude/projects/-Users-delattre-Desktop-labs-kairos-finance/agent-7a7e875c.jsonl"
+  },
+  {
+    "session_id": "54cdae7b-d908-4091-a64a-a61f6f446041",
+    "transcript_path": "/Users/delattre/.claude/projects/-Users-delattre-Desktop-labs-kairos-finance/54cdae7b-d908-4091-a64a-a61f6f446041.jsonl",
+    "cwd": "/Users/delattre/Desktop/labs/kairos-finance",
+    "permission_mode": "default",
+    "hook_event_name": "SubagentStop",
+    "stop_hook_active": false,
+    "agent_id": "97231bb8",
+    "agent_transcript_path": "/Users/delattre/.claude/projects/-Users-delattre-Desktop-labs-kairos-finance/agent-97231bb8.jsonl"
+  },
+  {
+    "session_id": "54cdae7b-d908-4091-a64a-a61f6f446041",
+    "transcript_path": "/Users/delattre/.claude/projects/-Users-delattre-Desktop-labs-kairos-finance/54cdae7b-d908-4091-a64a-a61f6f446041.jsonl",
+    "cwd": "/Users/delattre/Desktop/labs/kairos-finance",
+    "permission_mode": "default",
+    "hook_event_name": "SubagentStop",
+    "stop_hook_active": false,
+    "agent_id": "a5a02c1f",
+    "agent_transcript_path": "/Users/delattre/.claude/projects/-Users-delattre-Desktop-labs-kairos-finance/agent-a5a02c1f.jsonl"
+  }
+]

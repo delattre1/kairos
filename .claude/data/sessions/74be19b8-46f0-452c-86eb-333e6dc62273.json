@@ -1,0 +1,7 @@
+{
+  "session_id": "74be19b8-46f0-452c-86eb-333e6dc62273",
+  "prompts": [
+    "/scout_plan_build HEY I did create this SAMPLE DUMMY PROJECT custom_3_calc_agent BUT I actually want to make an assistant for managing the (financial manager) (e.g I will tell it all the commitments i have all the bills and it is going to store them into a database and then I am going to ask how are my financial life and it is going to be able to help me with that that is the idea of the project. So we need to do one overhaul of this finances project and instead make it an agent that I will chat in the terminal and it is going to be my financial assistant I need to have a CRUD working the stack must be Python + ClaudeSDK IF we ever need to create one endpoint we should use FastAPI... Also we should use sqlite for now e.g use cases: \"A parcela mensal do meu carro e 1000 reais. vence dia 5 todo mes. Minha conta de luz todos os meses vem 150 reais. minha conta de agua custa 100. meu salario e R$2000. Qual meu orcamento atual? O que eu mais estou gastando?\""
+  ],
+  "agent_name": "Echo"
+}
